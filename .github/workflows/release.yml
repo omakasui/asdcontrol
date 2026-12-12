@@ -57,7 +57,8 @@ jobs:
           set -e
           case "$1" in
             configure)
-              udevadm control --reload-rules
+              # Chroots and containers run no udev daemon: the rules load when it starts.
+              udevadm control --reload-rules || true
               udevadm trigger --subsystem-match=usb || true
               ;;
           esac
