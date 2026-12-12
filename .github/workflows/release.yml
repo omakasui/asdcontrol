@@ -45,10 +45,10 @@ jobs:
           install -Dm755 asdcontrol             deb-pkg/usr/local/bin/asdcontrol
           install -dm755                         deb-pkg/usr/lib/udev/rules.d
 
-          printf 'KERNEL=="hiddev*", ATTRS{idVendor}=="05ac", ATTRS{idProduct}=="9243", GROUP="users", OWNER="root", MODE="0660"\n' \
-            >  deb-pkg/usr/lib/udev/rules.d/60-asdcontrol.rules
-          printf 'KERNEL=="hiddev*", ATTRS{idVendor}=="05ac", ATTRS{idProduct}=="1114", GROUP="users", OWNER="root", MODE="0660"\n' \
-            >> deb-pkg/usr/lib/udev/rules.d/60-asdcontrol.rules
+          # One rule per display that asdcontrol.cpp knows.
+          for product in 9243 1114 1116 1118; do
+            printf 'KERNEL=="hiddev*", ATTRS{idVendor}=="05ac", ATTRS{idProduct}=="%s", GROUP="users", OWNER="root", MODE="0660"\n' "$product"
+          done > deb-pkg/usr/lib/udev/rules.d/60-asdcontrol.rules
 
           install -dm755 deb-pkg/DEBIAN
 
